@@ -39,10 +39,11 @@
   .mark{font-family:var(--om-latin);font-size:12.5px;letter-spacing:.3em;color:var(--om-cream-200);margin:0}
   .bar .sp{flex:1}
   .bar a.go{
-    min-height:40px;display:inline-flex;align-items:center;padding:0 16px;
-    border:1px solid rgba(201,164,92,.6);border-radius:1px;color:var(--om-cream-100);
-    font-size:12.5px;text-decoration:none;
+    min-height:48px;display:inline-flex;align-items:center;padding:0 2px;
+    border:0;border-bottom:1px solid rgba(201,164,92,.55);color:var(--om-cream-100);
+    font-size:13px;text-decoration:none;
   }
+  .bar a.go:hover{border-bottom-color:var(--om-gold-500)}
 
   /* ---------- hero ---------- */
   .hero{padding:var(--om-6) 0 var(--om-7);text-align:center}
@@ -93,16 +94,18 @@
 
   h1{font-family:var(--om-display);font-weight:700;font-size:var(--om-h1);line-height:1.4;margin:0 0 var(--om-3)}
   .sub{font-family:var(--om-body);font-size:16px;line-height:1.95;margin:0 auto var(--om-5);max-width:330px;opacity:.9}
+  /* no boxes: the words sit on the background, a hairline gold rule under them is the affordance */
   .cta{
-    display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 var(--om-6);
-    border:1px solid rgba(201,164,92,.8);border-radius:1px;color:var(--om-cream-100);
-    font-family:var(--om-ui);font-size:15.5px;text-decoration:none;
-    transition:background var(--om-t-fast) var(--om-ease);
+    display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 2px;
+    border:0;border-bottom:1px solid rgba(201,164,92,.7);border-radius:0;background:none;
+    color:var(--om-cream-100);font-family:var(--om-ui);font-size:15.5px;text-decoration:none;
+    transition:border-color var(--om-t-fast) var(--om-ease), color var(--om-t-fast) var(--om-ease);
   }
-  .cta:hover{background:rgba(201,164,92,.1)}
+  .cta:hover{border-bottom-color:var(--om-gold-500);color:#FFF8EC}
   .cta:focus-visible{outline:none;box-shadow:var(--om-focus)}
-  .cta--solid{background:var(--om-cream-200);color:var(--om-wine-800);border-color:var(--om-cream-200)}
-  .cta--solid:hover{background:var(--om-cream-100)}
+  .cta--solid{color:var(--om-cream-100);font-size:18.5px;font-weight:600;letter-spacing:.01em;
+    min-height:58px;border-bottom-color:var(--om-gold-500)}
+  .cta--solid:hover{color:#FFF8EC}
   .trust{margin:var(--om-4) 0 0;font-size:12.5px;color:rgba(243,227,207,.86);font-family:var(--om-ui)}
 
   /* ---------- sections ---------- */
@@ -145,8 +148,8 @@
   .band h2{color:var(--om-ink-900)}
   .band .rule-text{font-family:var(--om-body);font-size:15.5px;line-height:2.05;color:var(--om-ink-900);margin:0 0 var(--om-4)}
   .band .price-line{font-family:var(--om-latin);font-size:15px;letter-spacing:.02em;color:var(--om-ink-600);margin:0 0 var(--om-4)}
-  .band .cta{color:var(--om-ink-900);border-color:rgba(42,15,22,.35)}
-  .band .cta:hover{background:rgba(42,15,22,.06)}
+  .band .cta{color:var(--om-ink-900);border-bottom-color:rgba(42,15,22,.42)}
+  .band .cta:hover{border-bottom-color:var(--om-gold-600);color:var(--om-wine-800)}
 
   /* steps */
   .steps{display:grid;gap:var(--om-5);margin-top:var(--om-5)}

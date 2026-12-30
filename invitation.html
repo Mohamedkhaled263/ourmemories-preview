@@ -50,8 +50,9 @@
     box-shadow:inset 0 0 12px rgba(0,0,0,.4)}
   .seal:focus-visible{outline:none;box-shadow:var(--om-focus)}
   .gate .line{font-family:var(--om-body);font-size:16px;margin:0}
-  .gate .cta{min-height:52px;padding:0 var(--om-6);border:1px solid rgba(201,164,92,.8);border-radius:1px;
-    background:transparent;color:var(--om-cream-100);font-family:var(--om-ui);font-size:15.5px;cursor:pointer}
+  .gate .cta{min-height:58px;padding:0 2px;border:0;border-bottom:1px solid var(--om-gold-500);border-radius:0;
+    background:transparent;color:var(--om-cream-100);font-family:var(--om-ui);font-size:17.5px;font-weight:500;
+    cursor:pointer;transition:border-color var(--om-t-fast) var(--om-ease)}
   .gate .cta:focus-visible{outline:none;box-shadow:var(--om-focus)}
   .gate .hint{font-size:10.5px;letter-spacing:.22em;color:rgba(243,227,207,.45);font-family:var(--om-latin)}
 
@@ -125,19 +126,25 @@
   .rsvp h2{font-family:var(--om-display);font-weight:700;font-size:var(--om-h2);margin:0 0 var(--om-2);line-height:1.45}
   .rsvp p.ask{font-family:var(--om-body);font-size:14.5px;color:var(--om-ink-600);margin:0 0 var(--om-5);line-height:1.9}
   .pick{display:grid;gap:10px;margin-bottom:var(--om-4)}
-  .pick button{min-height:56px;padding:0 var(--om-4);border:1px solid rgba(42,15,22,.28);border-radius:2px;
-    background:transparent;color:var(--om-ink-900);font-family:var(--om-body);font-size:15.5px;cursor:pointer;
-    text-align:start}
-  .pick button[aria-pressed="true"]{background:var(--om-wine-800);color:var(--om-cream-100);border-color:var(--om-wine-800)}
+  /* no boxes: each answer is a line of text with a hairline under it, still a 56px tap target */
+  .pick button{min-height:56px;padding:0 2px;border:0;border-bottom:1px solid rgba(42,15,22,.22);border-radius:0;
+    background:transparent;color:var(--om-ink-900);font-family:var(--om-body);font-size:16px;cursor:pointer;
+    text-align:start;display:flex;align-items:center;
+    transition:color var(--om-t-fast) var(--om-ease), box-shadow var(--om-t-fast) var(--om-ease)}
+  .pick button:hover{border-bottom-color:rgba(201,164,92,.85)}
+  .pick button[aria-pressed="true"]{background:transparent;color:var(--om-wine-800);font-weight:700;
+    border-bottom-color:transparent;box-shadow:inset 0 -2px 0 var(--om-wine-800)}
   .pick button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--om-cream-100),0 0 0 4px var(--om-gold-600)}
   .field{margin-bottom:var(--om-3)}
   .field label{display:block;font-size:11.5px;color:var(--om-ink-600);margin-bottom:6px}
   .field input{width:100%;min-height:48px;padding:0 12px;border:0;border-bottom:1px solid rgba(42,15,22,.3);
     background:transparent;font-family:var(--om-ui);font-size:15px;color:var(--om-ink-900)}
   .field input:focus{outline:none;border-bottom-color:var(--om-gold-600)}
-  .send{width:100%;min-height:52px;margin-top:var(--om-2);border:0;border-radius:2px;background:var(--om-wine-800);
-    color:var(--om-cream-100);font-family:var(--om-ui);font-size:15.5px;cursor:pointer}
-  .thanks{display:none;text-align:center;padding:var(--om-6) var(--om-4);border:1px solid rgba(42,15,22,.2);border-radius:2px}
+  .send{width:100%;min-height:58px;margin-top:var(--om-3);border:0;border-bottom:1px solid var(--om-gold-600);
+    border-radius:0;background:transparent;color:var(--om-wine-800);font-family:var(--om-ui);
+    font-size:18px;font-weight:600;letter-spacing:.01em;cursor:pointer;
+    transition:border-color var(--om-t-fast) var(--om-ease)}
+  .thanks{display:none;text-align:center;padding:var(--om-5) 0 0;border:0;border-top:1px solid rgba(201,164,92,.5);border-radius:0}
   .thanks b{display:block;font-family:var(--om-display);font-size:24px;margin-bottom:8px}
   .thanks span{font-family:var(--om-body);font-size:14px;color:var(--om-ink-600);line-height:1.9}
   .rsvp.is-done .pick,.rsvp.is-done .field,.rsvp.is-done .send,.rsvp.is-done p.ask{display:none}
