@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4A101D">
+<title>محمد وسارة — OUR MEMORIES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/om/tokens.css">
+<style>:root{--paper:linear-gradient(rgba(246,234,217,.9),rgba(246,234,217,.9)),url("assets/om/img/paper-cream-600.webp")}</style>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    background:
+      radial-gradient(120% 78% at 50% 0%, #57141F 0%, #4A101D 46%, #3A0B15 100%);
+    color:var(--om-ink-on-wine);
+    font-family:var(--om-ui);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* the room: a soft vignette and a hint of drape, no gradients-for-gradient's-sake */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;
+    background:
+      radial-gradient(70% 52% at 50% 18%, rgba(255,226,196,.07), transparent 70%),
+      radial-gradient(100% 60% at 50% 108%, rgba(0,0,0,.42), transparent 62%);
+  }
+
+  .stage{
+    position:relative;min-height:100dvh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:var(--om-6);
+    padding:var(--om-7) var(--om-gutter) calc(var(--om-7) + env(safe-area-inset-bottom));
+    transition:opacity var(--om-t-slow) var(--om-ease), transform var(--om-t-open) var(--om-ease);
+  }
+
+  /* ---------- the envelope ---------- */
+  .env{
+    position:relative;width:min(300px,80vw);aspect-ratio:300/206;
+    transform:rotate(-1.4deg);            /* hand-set on the table */
+    transition:transform var(--om-t-open) var(--om-ease);
+  }
+  .env-body{
+    position:absolute;inset:0;border-radius:1px;z-index:3;
+    background:
+      linear-gradient(178deg, #7E2334 0%, #6B1A2A 34%, #57141F 78%, #4A101D 100%);
+    box-shadow:
+      0 30px 60px -34px rgba(0,0,0,.9),
+      inset 0 0 0 1px rgba(201,164,92,.34),
+      inset 0 -30px 40px -30px rgba(0,0,0,.55);
+    overflow:hidden;
+  }
+  /* lace along the top edge, the one place it shows while the envelope is closed */
+  .env-body::before{
+    content:"";position:absolute;left:-4%;right:-4%;top:-6px;height:56px;
+    background:url("assets/om/img/lace-trim-900.webp") 34% 44%/126% auto no-repeat;
+    opacity:.88;
+    -webkit-mask-image:linear-gradient(180deg,#000 0 40%,rgba(0,0,0,.55) 72%,transparent 100%);
+            mask-image:linear-gradient(180deg,#000 0 40%,rgba(0,0,0,.55) 72%,transparent 100%);
+    filter:saturate(.9) brightness(1.08);
+  }
+  /* the fold: two creases from the corners, drawn, not a clip path */
+  .env-body::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(158deg, transparent 49.7%, rgba(0,0,0,.22) 49.9%, transparent 50.2%),
+      linear-gradient(22deg,  transparent 49.7%, rgba(0,0,0,.22) 49.9%, transparent 50.2%);
+    opacity:.9;
+  }
+
+  .letter{
+    position:absolute;left:50%;bottom:12px;width:86%;translate:-50% 0;z-index:1;
+    padding:18px 16px 16px;border-radius:1px;
+    background:var(--paper);background-size:cover;
+    box-shadow:0 10px 26px -18px rgba(0,0,0,.7), inset 0 0 0 1px rgba(226,205,178,.7);
+    text-align:center;color:var(--om-ink-900);
+    transition:transform var(--om-t-open) var(--om-ease), opacity var(--om-t-base) var(--om-ease);
+  }
+  .letter .om-eyebrow{display:block;font-size:9px;letter-spacing:.3em;color:var(--om-gold-600);margin-bottom:6px}
+  .letter h1{
+    font-family:var(--om-display);font-weight:700;font-size:26px;line-height:1.5;
+    margin:0;color:var(--om-ink-900);
+  }
+  .letter .latin{
+    font-family:var(--om-latin);font-size:14px;letter-spacing:.05em;
+    color:var(--om-ink-600);margin:4px 0 0;
+  }
+  .letter .rule{width:52px;height:1px;background:var(--om-gold-600);opacity:.6;margin:10px auto}
+  .letter .date{font-family:var(--om-body);font-size:12.5px;color:var(--om-ink-600);margin:0}
+
+  /* the wax seal, off-centre and slightly tilted */
+  .seal{
+    position:absolute;left:50%;top:50%;translate:-50% -46%;z-index:5;
+    width:88px;height:88px;border-radius:50%;border:0;cursor:pointer;
+    background:
+      radial-gradient(circle at 36% 30%, #8B2B3C 0%, #6B1A2A 46%, #4A101D 78%, #3A0B15 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(201,164,92,.5),
+      inset 0 6px 12px -6px rgba(255,255,255,.18),
+      0 12px 24px -14px rgba(0,0,0,.9);
+    transform:rotate(6deg);
+    display:grid;place-items:center;
+    padding:0;line-height:1;
+    font-family:var(--om-display);font-weight:700;font-size:20px;color:var(--om-gold-500);
+    letter-spacing:.04em;
+    transition:transform var(--om-t-base) var(--om-ease), opacity var(--om-t-base) var(--om-ease);
+  }
+  .seal::after{ /* the pressed rim */
+    content:"";position:absolute;inset:8px;border-radius:50%;
+    border:1px solid rgba(201,164,92,.22);
+    box-shadow:inset 0 0 12px rgba(0,0,0,.4);
+  }
+  .seal:focus-visible{outline:none;box-shadow:var(--om-focus), inset 0 0 0 1px rgba(201,164,92,.5)}
+
+  /* ---------- the words ---------- */
+  .line{
+    margin:0;text-align:center;font-family:var(--om-body);font-size:16px;
+    color:var(--om-ink-on-wine);opacity:.92;line-height:1.9;
+  }
+  .line b{font-weight:700;color:var(--om-cream-100)}
+  .cta{
+    min-height:52px;padding:0 var(--om-6);
+    border:1px solid rgba(201,164,92,.75);border-radius:1px;background:transparent;
+    color:var(--om-cream-200);font-family:var(--om-ui);font-size:15.5px;letter-spacing:.02em;
+    cursor:pointer;
+    transition:background var(--om-t-fast) var(--om-ease), color var(--om-t-fast) var(--om-ease);
+  }
+  .cta:hover{background:rgba(201,164,92,.1)}
+  .cta:focus-visible{outline:none;box-shadow:var(--om-focus)}
+
+  .hint{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));
+    text-align:center;font-size:10.5px;letter-spacing:.2em;color:rgba(217,195,180,.42);
+    font-family:var(--om-latin);pointer-events:none}
+
+  /* ---------- opening ---------- */
+  .stage.is-opening .seal{transform:rotate(6deg) scale(.6);opacity:0}
+  .stage.is-opening .letter{transform:translateY(-46px);z-index:6}
+  .stage.is-opening .env{transform:rotate(-1.4deg) scale(1.06)}
+
+  /* the blush wash the envelope dissolves through */
+  .wash{
+    position:fixed;inset:0;z-index:20;pointer-events:none;opacity:0;
+    background:radial-gradient(90% 70% at 50% 45%, var(--om-blush-400) 0%, var(--om-blush-600) 60%, #B98B85 100%);
+    transition:opacity var(--om-t-slow) var(--om-ease);
+  }
+  .wash.is-on{opacity:1}
+
+  /* ---------- what is behind the envelope ---------- */
+  .inside{
+    position:fixed;inset:0;z-index:1;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;gap:var(--om-4);
+    padding:var(--om-7) var(--om-gutter);text-align:center;
+    background:var(--paper);background-size:cover;color:var(--om-ink-900);
+    opacity:0;transition:opacity var(--om-t-slow) var(--om-ease);
+  }
+  .inside.is-on{opacity:1}
+  .inside .om-eyebrow{font-size:9.5px;color:var(--om-gold-600)}
+  .inside h2{font-family:var(--om-display);font-weight:700;font-size:38px;margin:0;line-height:1.4}
+  .inside .latin{font-family:var(--om-latin);font-size:19px;color:var(--om-ink-600);margin:0}
+  .inside .rule{width:64px;height:1px;background:var(--om-gold-600);opacity:.55;margin:var(--om-3) 0}
+  .inside p.date{font-family:var(--om-body);font-size:15px;color:var(--om-ink-600);margin:0}
+  .back{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:16px;z-index:30;
+    background:none;border:0;color:var(--om-ink-600);font-family:var(--om-ui);font-size:12.5px;
+    opacity:0;pointer-events:none;transition:opacity var(--om-t-base) var(--om-ease);cursor:pointer}
+  .back.is-on{opacity:.75;pointer-events:auto}
+</style>
+</head>
+<body>
+
+<!-- what the envelope holds -->
+<div class="inside" id="inside" aria-hidden="true">
+  <span class="om-eyebrow">The Wedding Of</span>
+  <h2>محمد وسارة</h2>
+  <p class="latin">Mohamed &amp; Sara</p>
+  <div class="rule"></div>
+  <p class="date">الجمعة ٢١ مايو ٢٠٢٧ · قاعة الأندلس</p>
+</div>
+<button class="back" id="back" type="button">‹ رجوع للظرف</button>
+
+<div class="wash" id="wash"></div>
+
+<main class="stage" id="stage">
+  <div class="env" role="img" aria-label="ظرف مغلق عليه شمع أخضر فاتح بختم محمد وسارة">
+    <div class="env-body"></div>
+    <div class="letter">
+      <span class="om-eyebrow">The Wedding Of</span>
+      <h1>محمد وسارة</h1>
+      <p class="latin">Mohamed &amp; Sara</p>
+      <div class="rule"></div>
+      <p class="date">٢١ مايو ٢٠٢٧</p>
+    </div>
+    <button class="seal" id="seal" type="button" aria-label="افتحي الدعوة">م · س</button>
+  </div>
+
+  <p class="line">رسالة حب من <b>محمد وسارة</b></p>
+  <button class="cta" id="open" type="button">افتحي الدعوة</button>
+</main>
+
+<p class="hint" id="hint">OUR MEMORIES</p>
+
+<script>
+  var stage = document.getElementById('stage');
+  var wash  = document.getElementById('wash');
+  var inside= document.getElementById('inside');
+  var back  = document.getElementById('back');
+  var hint  = document.getElementById('hint');
+  var busy  = false;
+
+  function openIt() {
+    if (busy) return;
+    busy = true;
+    stage.classList.add('is-opening');
+    setTimeout(function () { wash.classList.add('is-on'); }, 520);
+    setTimeout(function () {
+      inside.classList.add('is-on');
+      inside.setAttribute('aria-hidden', 'false');
+      back.classList.add('is-on');
+      stage.style.opacity = '0';
+      stage.style.pointerEvents = 'none';
+      hint.style.opacity = '0';
+    }, 1000);
+    setTimeout(function () {
+      wash.classList.remove('is-on');
+      stage.style.visibility = 'hidden';
+      busy = false;
+    }, 1750);
+  }
+
+  function closeIt() {
+    inside.classList.remove('is-on');
+    inside.setAttribute('aria-hidden', 'true');
+    back.classList.remove('is-on');
+    stage.style.visibility = 'visible';
+    stage.style.opacity = '1';
+    stage.style.pointerEvents = 'auto';
+    hint.style.opacity = '1';
+    stage.classList.remove('is-opening');
+  }
+
+  document.getElementById('open').addEventListener('click', openIt);
+  document.getElementById('seal').addEventListener('click', openIt);
+  back.addEventListener('click', closeIt);
+
+  // a guest who taps the envelope itself, not only the button
+  document.querySelector('.env').addEventListener('click', openIt);
+</script>
+</body>
+</html>

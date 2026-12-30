@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4A101D">
+<title>محمد وسارة — دعوة الفرح</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/om/tokens.css">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  :root{
+    --paper:linear-gradient(rgba(246,234,217,.9),rgba(246,234,217,.9)),url("assets/om/img/paper-cream-600.webp");
+    --lace-trim:url("assets/om/img/lace-trim-900.webp");
+    --roses:url("assets/om/img/roses-corner-720.webp");
+  }
+  body{background:radial-gradient(120% 78% at 50% 0%, #57141F 0%, #4A101D 46%, #3A0B15 100%) fixed;
+    color:var(--om-ink-on-wine);font-family:var(--om-ui);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  .wrap{max-width:var(--om-maxw);margin:0 auto;padding:0 var(--om-gutter)}
+
+  /* ---------- the sealed envelope, full screen ---------- */
+  .gate{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:var(--om-6);padding:var(--om-7) var(--om-gutter);text-align:center;
+    background:radial-gradient(120% 78% at 50% 0%, #57141F 0%, #4A101D 46%, #3A0B15 100%);
+    transition:opacity var(--om-t-slow) var(--om-ease), visibility 0s linear var(--om-t-slow)}
+  .gate.is-gone{opacity:0;visibility:hidden;pointer-events:none}
+  .env{position:relative;width:min(300px,80vw);aspect-ratio:300/206;transform:rotate(-1.4deg)}
+  .env-body{position:absolute;inset:0;z-index:3;border-radius:1px;overflow:hidden;
+    background:linear-gradient(178deg,#7E2334 0%,#6B1A2A 34%,#57141F 78%,#4A101D 100%);
+    box-shadow:0 30px 60px -34px rgba(0,0,0,.9), inset 0 0 0 1px rgba(201,164,92,.34), inset 0 -30px 40px -30px rgba(0,0,0,.55)}
+  .env-body::before{content:"";position:absolute;left:-4%;right:-4%;top:-6px;height:52px;
+    background:var(--lace-trim) 34% 44%/126% auto no-repeat;opacity:.88;
+    -webkit-mask-image:linear-gradient(180deg,#000 0 40%,rgba(0,0,0,.55) 72%,transparent 100%);
+            mask-image:linear-gradient(180deg,#000 0 40%,rgba(0,0,0,.55) 72%,transparent 100%);
+    filter:saturate(.9) brightness(1.08)}
+  .env-body::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(158deg,transparent 49.7%,rgba(0,0,0,.22) 49.9%,transparent 50.2%),
+               linear-gradient(22deg,transparent 49.7%,rgba(0,0,0,.22) 49.9%,transparent 50.2%)}
+  .seal{position:absolute;left:50%;top:50%;translate:-50% -46%;z-index:5;width:88px;height:88px;border-radius:50%;
+    border:0;cursor:pointer;padding:0;line-height:1;display:grid;place-items:center;
+    background:radial-gradient(circle at 36% 30%,#8B2B3C 0%,#6B1A2A 46%,#4A101D 78%,#3A0B15 100%);
+    box-shadow:inset 0 0 0 1px rgba(201,164,92,.5), 0 12px 24px -14px rgba(0,0,0,.9);
+    transform:rotate(6deg);font-family:var(--om-display);font-weight:700;font-size:20px;color:var(--om-gold-500);
+    transition:transform var(--om-t-base) var(--om-ease), opacity var(--om-t-base) var(--om-ease)}
+  .seal::after{content:"";position:absolute;inset:8px;border-radius:50%;border:1px solid rgba(201,164,92,.22);
+    box-shadow:inset 0 0 12px rgba(0,0,0,.4)}
+  .seal:focus-visible{outline:none;box-shadow:var(--om-focus)}
+  .gate .line{font-family:var(--om-body);font-size:16px;margin:0}
+  .gate .cta{min-height:52px;padding:0 var(--om-6);border:1px solid rgba(201,164,92,.8);border-radius:1px;
+    background:transparent;color:var(--om-cream-100);font-family:var(--om-ui);font-size:15.5px;cursor:pointer}
+  .gate .cta:focus-visible{outline:none;box-shadow:var(--om-focus)}
+  .gate .hint{font-size:10.5px;letter-spacing:.22em;color:rgba(243,227,207,.45);font-family:var(--om-latin)}
+
+  /* ---------- the invitation ---------- */
+  main{opacity:0;transition:opacity var(--om-t-slow) var(--om-ease)}
+  main.is-on{opacity:1}
+
+  .names{background:var(--paper);background-size:cover;color:var(--om-ink-900);text-align:center;
+    padding:var(--om-8) 0 var(--om-7);position:relative}
+  .names .om-eyebrow{font-size:9.5px;color:var(--om-gold-600)}
+  .names h1{font-family:var(--om-display);font-weight:700;font-size:clamp(34px,10vw,44px);line-height:1.45;
+    margin:var(--om-3) 0 var(--om-2)}
+  .names .latin{font-family:var(--om-latin);font-size:19px;color:var(--om-ink-600);margin:0}
+  .names .rule{width:56px;height:1px;background:var(--om-gold-600);opacity:.55;margin:var(--om-4) auto}
+  .names .verse{font-family:var(--om-body);font-size:15px;line-height:2.1;color:var(--om-ink-900);margin:0 auto;max-width:290px}
+
+  /* calendar */
+  .cal{padding:var(--om-7) 0;text-align:center}
+  .cal .k{font-size:11px;letter-spacing:.16em;color:var(--om-gold-500);margin:0 0 var(--om-3)}
+  .cal h2{font-family:var(--om-display);font-weight:700;font-size:24px;margin:0 0 var(--om-4)}
+  .month{width:100%;border-top:1px solid rgba(201,164,92,.28);border-bottom:1px solid rgba(201,164,92,.28);
+    padding:var(--om-4) 0}
+  .dow,.days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .days{row-gap:11px}
+  .dow span{font-family:var(--om-ui);font-size:9.5px;letter-spacing:.06em;color:rgba(217,195,180,.55);padding-bottom:8px}
+  .days span{font-family:var(--om-ui);font-size:13px;color:rgba(243,227,207,.72);height:34px;position:relative;
+    display:flex;align-items:center;justify-content:center}
+  .days span.out{opacity:.22}
+  .days span.day{color:var(--om-gold-500);font-weight:600}
+  .days span.day::before{ /* a thin gold ring around the wedding day */
+    content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;
+    width:28px;height:28px;border-radius:50%;border:1px solid rgba(201,164,92,.75)}
+  .days span.day::after{ /* the heart, under the day, clear enough to read on a phone */
+    content:"♡";position:absolute;left:50%;translate:-50% 0;bottom:-7px;font-size:13px;font-weight:700;
+    color:var(--om-gold-500);line-height:1;
+    text-shadow:0 0 5px var(--om-wine-900),0 0 5px var(--om-wine-900),0 0 5px var(--om-wine-900)}
+  .cal .note{font-family:var(--om-body);font-size:14px;color:rgba(243,227,207,.85);margin:var(--om-4) 0 0}
+
+  /* countdown */
+  .cd{display:flex;justify-content:center;gap:0;border-top:1px solid rgba(201,164,92,.22);
+    border-bottom:1px solid rgba(201,164,92,.22);padding:var(--om-4) 0}
+  .cd div{flex:1;text-align:center;border-inline-end:1px solid rgba(201,164,92,.18)}
+  .cd div:last-child{border-inline-end:0}
+  .cd b{display:block;font-family:var(--om-latin);font-weight:400;font-size:26px;color:var(--om-cream-100)}
+  .cd i{display:block;font-style:normal;font-size:9.5px;letter-spacing:.1em;color:rgba(217,195,180,.6);margin-top:5px}
+
+  /* details */
+  .det{padding:var(--om-7) 0}
+  .det .k{font-size:11px;letter-spacing:.16em;color:var(--om-gold-500);margin:0 0 var(--om-3)}
+  .det h2{font-family:var(--om-display);font-weight:700;font-size:var(--om-h2);margin:0 0 var(--om-4)}
+  .row{display:flex;gap:var(--om-3);align-items:baseline;padding:var(--om-4) 0;
+    border-top:1px solid rgba(201,164,92,.2)}
+  .row:last-of-type{border-bottom:1px solid rgba(201,164,92,.2)}
+  .row span.lbl{flex:0 0 74px;font-size:11px;letter-spacing:.1em;color:var(--om-gold-500)}
+  .row div{flex:1}
+  .row b{display:block;font-family:var(--om-body);font-size:16px;font-weight:700;color:var(--om-cream-100)}
+  .row em{display:block;font-style:normal;font-family:var(--om-ui);font-size:13px;color:rgba(243,227,207,.82);
+    margin-top:4px;line-height:1.8;letter-spacing:.005em}
+  .row a{display:inline-block;margin-top:8px;font-size:12.5px;color:var(--om-gold-500);text-decoration:none;
+    border-bottom:1px solid rgba(201,164,92,.45);padding-bottom:2px}
+
+  /* rsvp */
+  .rsvp{background:var(--paper);background-size:cover;color:var(--om-ink-900);
+    padding:var(--om-7) 0 calc(var(--om-6) + 118px);position:relative;overflow:hidden}
+  .rsvp::after{content:"";position:absolute;left:-6%;bottom:0;width:62%;height:118px;
+    background:var(--roses) left bottom/contain no-repeat;opacity:.85;pointer-events:none;
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 74%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0,#000 30%,#000 74%,transparent 100%)}
+  .rsvp .wrap{position:relative;z-index:2}
+  .rsvp .k{font-size:11px;letter-spacing:.16em;color:var(--om-gold-600);margin:0 0 var(--om-3)}
+  .rsvp h2{font-family:var(--om-display);font-weight:700;font-size:var(--om-h2);margin:0 0 var(--om-2);line-height:1.45}
+  .rsvp p.ask{font-family:var(--om-body);font-size:14.5px;color:var(--om-ink-600);margin:0 0 var(--om-5);line-height:1.9}
+  .pick{display:grid;gap:10px;margin-bottom:var(--om-4)}
+  .pick button{min-height:56px;padding:0 var(--om-4);border:1px solid rgba(42,15,22,.28);border-radius:2px;
+    background:transparent;color:var(--om-ink-900);font-family:var(--om-body);font-size:15.5px;cursor:pointer;
+    text-align:start}
+  .pick button[aria-pressed="true"]{background:var(--om-wine-800);color:var(--om-cream-100);border-color:var(--om-wine-800)}
+  .pick button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--om-cream-100),0 0 0 4px var(--om-gold-600)}
+  .field{margin-bottom:var(--om-3)}
+  .field label{display:block;font-size:11.5px;color:var(--om-ink-600);margin-bottom:6px}
+  .field input{width:100%;min-height:48px;padding:0 12px;border:0;border-bottom:1px solid rgba(42,15,22,.3);
+    background:transparent;font-family:var(--om-ui);font-size:15px;color:var(--om-ink-900)}
+  .field input:focus{outline:none;border-bottom-color:var(--om-gold-600)}
+  .send{width:100%;min-height:52px;margin-top:var(--om-2);border:0;border-radius:2px;background:var(--om-wine-800);
+    color:var(--om-cream-100);font-family:var(--om-ui);font-size:15.5px;cursor:pointer}
+  .thanks{display:none;text-align:center;padding:var(--om-6) var(--om-4);border:1px solid rgba(42,15,22,.2);border-radius:2px}
+  .thanks b{display:block;font-family:var(--om-display);font-size:24px;margin-bottom:8px}
+  .thanks span{font-family:var(--om-body);font-size:14px;color:var(--om-ink-600);line-height:1.9}
+  .rsvp.is-done .pick,.rsvp.is-done .field,.rsvp.is-done .send,.rsvp.is-done p.ask{display:none}
+  .rsvp.is-done .thanks{display:block}
+
+  /* music */
+  .music{position:fixed;top:calc(14px + env(safe-area-inset-top));inset-inline-start:14px;z-index:50;
+    width:44px;height:44px;border-radius:50%;border:1px solid rgba(201,164,92,.6);
+    background:var(--om-wine-800);color:var(--om-gold-500);display:grid;place-items:center;cursor:pointer;
+    box-shadow:0 0 0 3px rgba(246,234,217,.22),0 10px 24px -16px #000;opacity:0;pointer-events:none;
+    transition:opacity var(--om-t-base) var(--om-ease)}
+  .music[aria-pressed="true"]{background:var(--om-wine-600);color:var(--om-cream-100)}
+  .music.is-on{opacity:1;pointer-events:auto}
+  .music:focus-visible{outline:none;box-shadow:var(--om-focus)}
+  .music svg{width:19px;height:19px}
+  footer{padding:var(--om-6) 0 var(--om-8);text-align:center}
+  footer .mark{font-family:var(--om-latin);font-size:10.5px;letter-spacing:.32em;color:rgba(243,227,207,.55)}
+</style>
+</head>
+<body>
+
+<!-- sealed envelope -->
+<div class="gate" id="gate">
+  <div class="env" role="img" aria-label="ظرف عليه شمع بختم محمد وسارة">
+    <div class="env-body"></div>
+    <button class="seal" id="seal" type="button" aria-label="افتحي الدعوة">م · س</button>
+  </div>
+  <p class="line">رسالة حب من <b>محمد وسارة</b></p>
+  <button class="cta" id="open" type="button">افتحي الدعوة</button>
+  <p class="hint">OUR MEMORIES</p>
+</div>
+
+<button class="music" id="music" type="button" aria-pressed="false" aria-label="الموسيقى">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.2"/><circle cx="17" cy="16" r="2.2"/>
+  </svg>
+</button>
+
+<main id="inv">
+
+  <section class="names">
+    <div class="wrap">
+      <span class="om-eyebrow">The Wedding Of</span>
+      <h1>محمد وسارة</h1>
+      <p class="latin">Mohamed &amp; Sara</p>
+      <div class="rule"></div>
+      <p class="verse">﴿ وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾<br><span style="font-size:11.5px;color:var(--om-ink-600)">سورة الروم · الآية ٢١</span></p>
+    </div>
+  </section>
+
+  <section class="cal">
+    <div class="wrap">
+      <p class="k">الموعد</p>
+      <h2>مايو ٢٠٢٧</h2>
+      <div class="month">
+        <div class="dow"><span>أحد</span><span>اثن</span><span>ثلا</span><span>أرب</span><span>خمي</span><span>جمع</span><span>سبت</span></div>
+        <div class="days" id="days"></div>
+      </div>
+      <p class="note">الجمعة ٢١ مايو · استقبال ٧، وبداية ٨:٣٠</p>
+    </div>
+  </section>
+
+  <section class="cd" aria-label="باقي على الفرح">
+    <div><b id="cd-d">—</b><i>يوم</i></div>
+    <div><b id="cd-h">—</b><i>ساعة</i></div>
+    <div><b id="cd-m">—</b><i>دقيقة</i></div>
+    <div><b id="cd-s">—</b><i>ثانية</i></div>
+  </section>
+
+  <section class="det">
+    <div class="wrap">
+      <p class="k">المكان</p>
+      <h2>قاعة الأندلس</h2>
+      <div class="row">
+        <span class="lbl">فندق</span>
+        <div><b id="venue">سميراميس إنتركونتيننتال</b><em id="addr">الجيزة، كورنيش النيل</em>
+          <a id="maplink" href="https://maps.google.com/?q=Semiramis+InterContinental+Cairo" target="_blank" rel="noopener">افتحي الخريطة</a></div>
+      </div>
+      <div class="row">
+        <span class="lbl">اللبس</span>
+        <div><b>رسمي هادي</b><em>درجات العنابي والكريمي — وممنوع الكعب العالي على النجيلة</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsvp" id="rsvp">
+    <div class="wrap">
+      <p class="k">الحضور</p>
+      <h2>هتكوني معانا؟</h2>
+      <p class="ask">وجودك هو أحلى حاجة في اليوم ده.</p>
+      <div class="pick">
+        <button type="button" data-go="yes" aria-pressed="false">بكل فرح هكون موجودة</button>
+        <button type="button" data-go="no" aria-pressed="false">للأسف مش هقدر</button>
+      </div>
+      <div class="field"><label for="nm">اسمك</label><input id="nm" type="text" placeholder="اكتبي اسمك"></div>
+      <button class="send" id="send" type="button">ابعتـي الرد</button>
+      <div class="thanks" id="thanks">
+        <b>وصلنا ردك</b>
+        <span id="thanks-msg">فرحنا إنك معانا. مستنيينك.</span>
+      </div>
+    </div>
+  </section>
+
+  <footer><span class="mark">OUR MEMORIES</span></footer>
+</main>
+
+<script>
+  /* ---------- the calendar: May 2027, the 21st marked ---------- */
+  (function () {
+    var year = 2027, month = 4;              // May (0-based)
+    var first = new Date(year, month, 1).getDay();   // 0 = Sunday
+    var days = new Date(year, month + 1, 0).getDate();
+    var out = '';
+    for (var i = 0; i < first; i++) out += '<span class="out"></span>';
+    var ar = function (n) { return String(n).replace(/[0-9]/g, function (c) { return '٠١٢٣٤٥٦٧٨٩'[+c]; }); };
+    for (var d = 1; d <= days; d++) out += '<span class="' + (d === 21 ? 'day' : '') + '">' + ar(d) + '</span>';
+    document.getElementById('days').innerHTML = out;
+  })();
+
+  /* ---------- countdown to the evening ---------- */
+  (function () {
+    var target = new Date('2027-05-21T19:00:00+02:00').getTime();
+    var ar = function (n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
+    function tick() {
+      var t = Math.max(0, target - Date.now());
+      var d = Math.floor(t / 864e5), h = Math.floor(t % 864e5 / 36e5),
+          m = Math.floor(t % 36e5 / 6e4), s = Math.floor(t % 6e4 / 1000);
+      document.getElementById('cd-d').textContent = ar(d);
+      document.getElementById('cd-h').textContent = ar(h);
+      document.getElementById('cd-m').textContent = ar(m);
+      document.getElementById('cd-s').textContent = ar(s);
+    }
+    tick(); setInterval(tick, 1000);
+  })();
+
+  /* ---------- opening: the envelope goes, the invitation arrives, music starts ---------- */
+  var gate = document.getElementById('gate');
+  var inv = document.getElementById('inv');
+  var music = document.getElementById('music');
+  var playing = false, ctx = null, timer = null, busy = false;
+
+  var MOOD = { notes: [392, 466.16, 587.33, 698.46, 587.33, 466.16, 440, 392],
+               bass: [98, 146.83], beat: .95, gap: 7600, type: 'sine' };
+
+  function phrase() {
+    if (!ctx) return;
+    var t0 = ctx.currentTime + .05;
+    MOOD.notes.forEach(function (f, i) {
+      var o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = MOOD.type; o.frequency.value = f;
+      var st = t0 + i * MOOD.beat;
+      g.gain.setValueAtTime(0, st);
+      g.gain.linearRampToValueAtTime(.045, st + .12);
+      g.gain.exponentialRampToValueAtTime(.0008, st + 2.4);
+      o.connect(g).connect(ctx.destination); o.start(st); o.stop(st + 2.5);
+    });
+  }
+  function startMusic() {
+    if (playing) return;
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); ctx.resume(); }
+    catch (e) { return; }
+    phrase(); timer = setInterval(phrase, MOOD.gap);
+    playing = true; music.setAttribute('aria-pressed', 'true');
+  }
+  function stopMusic() {
+    if (timer) { clearInterval(timer); timer = null; }
+    playing = false; music.setAttribute('aria-pressed', 'false');
+  }
+  music.addEventListener('click', function () { playing ? stopMusic() : startMusic(); });
+
+  function openIt() {
+    if (busy) return;
+    busy = true;
+    startMusic();                 // the tap is the gesture the browser wants
+    gate.classList.add('is-gone');
+    setTimeout(function () {
+      inv.classList.add('is-on');
+      music.classList.add('is-on');
+      document.body.style.overflow = 'auto';
+    }, 380);
+  }
+  document.getElementById('open').addEventListener('click', openIt);
+  document.getElementById('seal').addEventListener('click', openIt);
+  document.querySelector('.env').addEventListener('click', openIt);
+  document.body.style.overflow = 'hidden';
+
+  /* ---------- rsvp ---------- */
+  var pick = null;
+  Array.prototype.forEach.call(document.querySelectorAll('.pick button'), function (b) {
+    b.addEventListener('click', function () {
+      pick = b.getAttribute('data-go');
+      Array.prototype.forEach.call(document.querySelectorAll('.pick button'), function (o) {
+        o.setAttribute('aria-pressed', o === b ? 'true' : 'false');
+      });
+    });
+  });
+  document.getElementById('send').addEventListener('click', function () {
+    var nm = document.getElementById('nm').value.trim();
+    if (!pick) { document.querySelector('.pick button').focus(); return; }
+    var box = document.getElementById('rsvp');
+    document.getElementById('thanks-msg').textContent = pick === 'yes'
+      ? 'فرحنا إنك معانا' + (nm ? ' يا ' + nm : '') + '. مستنيينك يوم ٢١.'
+      : 'زعلنا إنك مش هتقدر' + (nm ? ' يا ' + nm : '') + '. هنبعتلك صور اليوم.';
+    box.classList.add('is-done');
+  });
+
+  /* ---------- the map link is built from the same venue text the guest reads ---------- */
+  (function () {
+    var v = document.getElementById('venue'), a = document.getElementById('addr'), m = document.getElementById('maplink');
+    if (v && a && m) m.href = 'https://maps.google.com/?q=' + encodeURIComponent(v.textContent.trim() + ' ' + a.textContent.trim());
+  })();
+</script>
+</body>
+</html>
