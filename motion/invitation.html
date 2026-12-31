@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#4A101D">
-<title>أحمد وسارة — دعوة الفرح</title>
+<title>دعوة فرح</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -42,6 +42,8 @@
   .env-body::after{content:"";position:absolute;inset:0;
     background:linear-gradient(158deg,transparent 49.7%,rgba(0,0,0,.22) 49.9%,transparent 50.2%),
                linear-gradient(22deg,transparent 49.7%,rgba(0,0,0,.22) 49.9%,transparent 50.2%)}
+  .seal-img{display:block;width:100%;height:100%;object-fit:contain;
+    filter:drop-shadow(0 7px 11px rgba(10,2,5,.58)) drop-shadow(0 1px 1px rgba(10,2,5,.4))}
   .seal{position:absolute;left:50%;top:50%;translate:-50% -46%;z-index:8;width:96px;height:96px;
     border:0;cursor:pointer;padding:0;background:transparent;display:block;
     transform:rotate(6deg);
@@ -59,9 +61,11 @@
   .gate--full .env-body{inset:0;border-radius:3px;
     border:1px solid rgba(255,228,196,.14);
     background:
+      url("assets/om/img/paper-grain.webp") center center/cover no-repeat,
       radial-gradient(76% 40% at 50% 44%,rgba(158,66,72,.26) 0%,rgba(158,66,72,0) 72%),
       linear-gradient(180deg,rgba(26,4,9,.42) 0%,rgba(26,4,9,0) 17%,rgba(26,4,9,0) 84%,rgba(26,4,9,.30) 100%),
       radial-gradient(120% 78% at 50% 26%,#7C2334 0%,#6A1A29 38%,#57141F 72%,#430E1A 100%);
+    background-blend-mode:multiply,normal,normal,normal;
     box-shadow:
       inset 0 0 0 1px rgba(201,164,92,.16),
       inset 0 0 70px 14px rgba(58,10,20,.55),
@@ -124,13 +128,15 @@
     18%{opacity:.42}
     70%{opacity:.34}
     100%{opacity:0;transform:translateY(118vh) rotate(520deg)}}
-  @media (prefers-reduced-motion: reduce){.petals{display:none}}
+  @media (prefers-reduced-motion: reduce){.petals,.om-dust{display:none!important}}
   .wash{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;
     background:radial-gradient(58% 44% at 50% 50%,var(--om-blush-400) 0%,rgba(227,196,190,.5) 46%,transparent 78%)}
 
-  @keyframes omSealOff{0%{transform:rotate(6deg) scale(1);opacity:1}
-    55%{transform:rotate(15deg) scale(1.1);opacity:1}
-    100%{transform:rotate(26deg) scale(.78);opacity:0}}
+  @keyframes omSealOff{0%{transform:rotate(0) scale(1);opacity:1}
+    22%{transform:rotate(-3.5deg) scale(1.045);opacity:1}
+    58%{transform:rotate(9deg) scale(1.06) translateY(3px);opacity:1}
+    100%{transform:rotate(30deg) scale(.72) translateY(30px);opacity:0}}
+  @keyframes omSealCrack{0%{opacity:0}40%{opacity:.95}100%{opacity:.95}}
   @keyframes omFlapUp{0%{transform:rotateX(0deg)}100%{transform:rotateX(-168deg)}}
   @keyframes omLetterUp{0%{opacity:1;transform:translate(-50%,118%) rotateX(9deg) rotateZ(-2.4deg) scale(.98);
       box-shadow:0 6px 14px -10px rgba(0,0,0,.35)}
@@ -142,7 +148,11 @@
   @keyframes omWash{0%{opacity:0}40%{opacity:.8}100%{opacity:0}}
   @keyframes omInner{0%{opacity:0}100%{opacity:1}}
 
-  .gate.is-opening .seal{animation:omSealOff .34s var(--om-ease) forwards}
+  .seal::after{content:"";position:absolute;left:47%;top:16%;width:2px;height:62%;pointer-events:none;
+    background:linear-gradient(180deg,rgba(20,4,9,0),rgba(20,4,9,.55) 30%,rgba(20,4,9,.55) 70%,rgba(20,4,9,0));
+    transform:rotate(15deg);border-radius:2px;opacity:0}
+  .gate.is-opening .seal::after{animation:omSealCrack .34s ease-out .04s both}
+  .gate.is-opening .seal{animation:omSealOff .52s cubic-bezier(.3,.7,.3,1) .04s forwards}
   .gate.is-opening .fold{animation:omFlapUp .8s var(--om-ease) .14s forwards}
   .gate.is-opening .letter-card{animation:omLetterUp .95s var(--om-ease) .08s forwards}
   .gate.is-opening .stack{animation:omStackOut .4s var(--om-ease) .06s forwards}
@@ -153,7 +163,7 @@
     55%{height:58px;opacity:1}
     100%{height:34px;opacity:.9}}
   .gate.is-opening .wash{animation:omWash .6s var(--om-ease) .6s forwards}
-  .gate.is-opening{animation:omGateOut .48s var(--om-ease) .9s forwards}
+  .gate.is-opening{animation:omGateOut .34s var(--om-ease) 1.02s forwards}
 
   @media (prefers-reduced-motion: reduce){
     .gate.is-opening .seal,.gate.is-opening .fold,.gate.is-opening .letter-card,
@@ -259,6 +269,8 @@
 
   .k{font-family:var(--om-latin);font-size:14px;letter-spacing:.36em;text-transform:uppercase;
     color:var(--om-gold-500);margin:0 0 var(--om-4)}
+  .k + .om-ar{margin:calc(-1 * var(--om-3)) 0 var(--om-5);font-family:var(--om-body);font-size:15px;
+    line-height:1.95;color:rgba(243,227,207,.82);text-align:center}
   .invite{padding:var(--om-7) 0 var(--om-5);text-align:center}
   .invite .big{font-family:var(--om-body);font-size:17px;line-height:2.15;color:rgba(243,227,207,.94);
     margin:0 auto;max-width:320px}
@@ -564,13 +576,102 @@
     border-radius:2px;background:transparent;color:rgba(243,227,207,.85);cursor:pointer}
   .om-switch button[aria-pressed="true"]{background:var(--om-gold-600);border-color:var(--om-gold-600);color:#2A0F16}
 
+
+  /* ================= GOLDEN HOUR ADDITIONS ================= */
+  /* society news line, under the envelope */
+  .om-news{margin:var(--om-4) auto 0;max-width:330px;text-align:center;
+    border-top:1px solid rgba(201,164,92,.5);border-bottom:1px solid rgba(201,164,92,.5);padding:9px 0 8px}
+  .om-news-k{display:block;font-family:var(--om-body);font-size:14px;letter-spacing:.02em;
+    color:rgba(243,227,207,.95)}
+  .om-news-t{display:block;font-family:var(--om-latin);font-size:10.5px;letter-spacing:.34em;
+    text-transform:uppercase;color:var(--om-gold-500);margin-top:5px;white-space:nowrap;
+    direction:ltr;unicode-bidi:isolate}
+  .om-news-t i{display:inline-block;font-style:normal;opacity:0;transform:translateY(4px)}
+  .om-news.on .om-news-k{animation:omFade .5s ease-out both}
+  .om-news.on .om-news-t i{animation:omType .3s ease-out forwards}
+  @keyframes omType{to{opacity:1;transform:none}}
+  @keyframes omFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  html[data-motion="off"] .om-news-t i{opacity:1;transform:none;animation:none}
+
+  /* hero photo: slow zoom + golden-hour light sweep */
+  .names .photo{position:relative;overflow:hidden}
+  .om-glow{position:absolute;inset:-20% -70%;pointer-events:none;z-index:2;
+    background:linear-gradient(104deg,transparent 42%,rgba(255,226,170,.38) 50%,transparent 58%);
+    transform:translateX(-80%);animation:omGlow 6s ease-in-out 1.4s infinite}
+  @keyframes omGlow{0%{transform:translateX(-80%)}55%,100%{transform:translateX(80%)}}
+  html[data-motion="full"] .names .photo img{animation:omKen 18s ease-in-out infinite alternate}
+  html[data-motion="off"] .om-glow{display:none}
+
+  /* OUR STORY: gold drapes part, crystals shimmer once */
+  .story{position:relative;overflow:hidden}
+  .om-drape{position:absolute;top:0;bottom:0;width:54%;pointer-events:none;z-index:1;
+    background:
+      repeating-linear-gradient(90deg,rgba(255,236,196,.14) 0 5px,rgba(0,0,0,.06) 5px 13px),
+      linear-gradient(90deg,#5E4413 0%,#C9A45C 34%,#9A7734 62%,#6B4E17 100%);
+    transition:transform 1s cubic-bezier(.28,.72,.24,1);
+    box-shadow:0 0 30px rgba(0,0,0,.45) inset}
+  .om-drape-l{left:0;border-inline-end:1px solid rgba(247,228,186,.55)}
+  .om-drape-r{right:0;transform:scaleX(-1);border-inline-end:1px solid rgba(247,228,186,.55)}
+  .story.om-armed .om-drape-l{transform:none}
+  .story.om-armed .om-drape-r{transform:scaleX(-1)}
+  .story.om-curtain .om-drape-l{transform:translateX(-103%)}
+  .story.om-curtain .om-drape-r{transform:translateX(103%) scaleX(-1)}
+  html[data-motion="off"] .om-drape{display:none}
+  .om-crystals{position:absolute;top:4px;left:0;right:0;height:10px;z-index:2;pointer-events:none;opacity:0;
+    background-image:radial-gradient(circle at 50% 50%,rgba(247,228,186,.95) 0 1.4px,rgba(247,228,186,0) 2.2px);
+    background-size:52px 10px;background-position:center}
+  .story.om-curtain .om-crystals{animation:omCrystal 1.3s ease-out .45s 1 both}
+  @keyframes omCrystal{0%{opacity:0;transform:translateY(-8px)}35%{opacity:.9}100%{opacity:.2;transform:none}}
+
+  /* TIME & PLACE: baroque frame that draws itself, plus a chandelier */
+  .det{position:relative}
+  .om-frame,.om-chand{display:none}
+  html[data-frame="baroque"] .om-frame{display:block;position:absolute;inset:4px 2px;z-index:0;
+    width:calc(100% - 4px);height:calc(100% - 8px);pointer-events:none;opacity:.85}
+  html[data-frame="baroque"] .om-chand{display:block;width:64px;height:40px;margin:0 auto var(--om-2);
+    color:var(--om-gold-500);opacity:.9}
+  .om-frame rect,.om-frame path{fill:none;stroke:var(--om-gold-600);stroke-width:1.1;
+    vector-effect:non-scaling-stroke;stroke-dasharray:1600;stroke-dashoffset:1600}
+  .det.om-frame-in .om-frame rect,.det.om-frame-in .om-frame path{animation:omDraw 1.6s cubic-bezier(.4,.1,.3,1) forwards}
+  .det.om-frame-in .om-frame path:nth-child(3){animation-delay:.25s}
+  .det.om-frame-in .om-frame path:nth-child(4){animation-delay:.25s}
+  .det.om-frame-in .om-frame path:nth-child(5){animation-delay:.45s}
+  .det.om-frame-in .om-frame path:nth-child(6){animation-delay:.45s}
+  .det.om-frame-in .om-frame path:nth-child(7){animation-delay:.6s}
+  .det.om-frame-in .om-frame path:nth-child(8){animation-delay:.6s}
+  @keyframes omDraw{to{stroke-dashoffset:0}}
+  html[data-motion="off"] .om-frame rect,html[data-motion="off"] .om-frame path{stroke-dashoffset:0}
+
+  /* THE DAY: icons in sequence, connecting line fills as you scroll */
+  .day .wrap{position:relative}
+  .day ul{position:relative;padding-inline-end:34px;max-width:310px;margin:0 auto}
+  .day li{justify-content:flex-start;text-align:start;gap:var(--om-3);position:relative}
+  .day li .om-ic{position:absolute;inset-inline-end:-34px;top:50%;transform:translateY(-50%);
+    width:22px;height:22px;display:grid;place-items:center;border-radius:50%;
+    border:1px solid rgba(201,164,92,.5);background:rgba(20,4,9,.35);color:var(--om-gold-500)}
+  .day li .om-ic svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5}
+  .day.om-ic-in li .om-ic{animation:omIcPop .45s cubic-bezier(.2,.8,.3,1) both}
+  .day.om-ic-in li:nth-child(1) .om-ic{animation-delay:.05s}
+  .day.om-ic-in li:nth-child(2) .om-ic{animation-delay:.25s}
+  .day.om-ic-in li:nth-child(3) .om-ic{animation-delay:.45s}
+  .day.om-ic-in li:nth-child(4) .om-ic{animation-delay:.65s}
+  @keyframes omIcPop{0%{transform:translateY(-50%) scale(.4);opacity:0}70%{transform:translateY(-50%) scale(1.1)}100%{transform:translateY(-50%) scale(1);opacity:1}}
+  .om-day-line{position:absolute;inset-inline-end:10px;top:26px;bottom:26px;width:1px;
+    background:linear-gradient(180deg,var(--om-gold-600),rgba(201,164,92,.18));
+    transform-origin:top center;transform:scaleY(0)}
+  html[data-motion="off"] .om-day-line{transform:scaleY(1)}
+
+  /* RSVP: the capacity note */
+  .om-cap{font-family:var(--om-body);font-size:12.5px;color:var(--om-ink-600);
+    margin:-4px 0 var(--om-4);text-align:center;letter-spacing:.01em}
+
 </style>
 </head>
 <body>
 
 <!-- the sealed envelope: large and full-bleed by default, the small card with ?env=small -->
 <div class="gate gate--full" id="gate">
-  <div class="env" role="img" aria-label="ظرف كبير عليه شمع بختم أحمد وسارة">
+  <div class="env" role="img" aria-label="ظرف كبير عليه شمع بختم">
     <div class="env-body"></div>
     <div class="sliver" aria-hidden="true"></div>
     <span class="cnr cnr-tl" aria-hidden="true"></span>
@@ -589,6 +690,12 @@
             <stop offset=".72" stop-color="#6A1B2B"/>
             <stop offset="1" stop-color="#5A1522"/>
           </linearGradient>
+          <pattern id="lacepat" width="112" height="15" patternUnits="userSpaceOnUse">
+            <image href="assets/om/img/lace-real.webp" width="112" height="15" preserveAspectRatio="none"/>
+          </pattern>
+          <pattern id="pgrain" width="374" height="427" patternUnits="userSpaceOnUse">
+            <image href="assets/om/img/paper-grain.webp" width="374" height="427" preserveAspectRatio="xMidYMid slice"/>
+          </pattern>
           <linearGradient id="flapshade" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#000" stop-opacity="0"/>
             <stop offset=".62" stop-color="#000" stop-opacity="0"/>
@@ -596,9 +703,18 @@
           </linearGradient>
         </defs>
         <polygon points="0,0 374,0 187,427" fill="url(#flapg)"/>
+        <polygon points="0,0 374,0 187,427" fill="url(#pgrain)" opacity=".5" style="mix-blend-mode:multiply"/>
         <polygon points="0,0 374,0 187,427" fill="url(#flapshade)"/>
         <filter id="fsoft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4.5"/></filter>
         <path d="M0 0L187 427L374 0" fill="none" stroke="#1B0409" stroke-opacity=".38" stroke-width="6" filter="url(#fsoft)"/>
+        <g transform="translate(2,4)" opacity=".32" filter="url(#fsoft)">
+          <path d="M0 0L187 427" fill="none" stroke="#0A0205" stroke-width="15" stroke-opacity=".5"/>
+          <path d="M374 0L187 427" fill="none" stroke="#0A0205" stroke-width="15" stroke-opacity=".5"/>
+        </g>
+        <g style="mix-blend-mode:screen;filter:sepia(.42) saturate(.55) brightness(.86) blur(.5px)" opacity=".52">
+          <path d="M0 0L187 427" fill="none" stroke="url(#lacepat)" stroke-width="17"/>
+          <path d="M374 0L187 427" fill="none" stroke="url(#lacepat)" stroke-width="17"/>
+        </g>
         <path d="M0 .6H374" stroke="#FFE8CD" stroke-opacity=".06" stroke-width="1"/>
       </svg>
       <span class="fold-lining"></span>
@@ -607,38 +723,20 @@
     <div class="letter-card" aria-hidden="true">
       <span class="lc-photo" id="lc-photo"><img id="lc-img" alt="" hidden></span>
       <span class="lc-eyebrow">A Love Letter From</span>
-      <span class="lc-names">أحمد وسارة</span>
+      <span class="lc-names"></span>
       <span class="lc-rule"></span>
     </div>
     <button class="seal" id="seal" type="button" aria-label="افتح الدعوة">
-      <svg viewBox="0 0 120 120" aria-hidden="true">
-        <defs>
-          <radialGradient id="waxg" cx="42%" cy="34%" r="78%">
-            <stop offset="0" stop-color="#8B2A3D"/>
-            <stop offset="40%" stop-color="#731F30"/>
-            <stop offset="76%" stop-color="#5C1624"/>
-            <stop offset="100%" stop-color="#3E0C16"/>
-          </radialGradient>
-          <linearGradient id="rimg" x1="0" y1="0" x2=".8" y2="1">
-            <stop offset="0" stop-color="#F0D2A4" stop-opacity=".55"/>
-            <stop offset=".42" stop-color="#A98446" stop-opacity=".28"/>
-            <stop offset="1" stop-color="#26060C" stop-opacity=".65"/>
-          </linearGradient>
-        </defs>
-        <path d="M113.1 58.5C113.1 60.0 113.0 61.6 112.8 63.1C112.7 64.6 112.3 66.2 111.9 67.6C111.5 69.1 111.0 70.6 110.5 72.0C110.0 73.5 109.5 74.9 109.0 76.3C108.4 77.7 107.9 79.2 107.2 80.5C106.6 81.9 105.9 83.2 105.0 84.5C104.1 85.7 103.1 86.9 102.0 87.9C100.9 88.9 99.6 89.9 98.4 90.7C97.2 91.6 95.9 92.4 94.7 93.2C93.6 94.1 92.4 94.9 91.4 95.9C90.3 96.8 89.3 97.9 88.3 98.9C87.2 99.9 86.3 101.1 85.2 102.1C84.0 103.0 82.9 104.0 81.6 104.7C80.3 105.4 78.8 105.9 77.4 106.2C75.9 106.5 74.3 106.5 72.8 106.4C71.3 106.3 69.8 106.0 68.3 105.8C66.9 105.6 65.5 105.3 64.1 105.2C62.7 105.0 61.4 105.0 60.0 105.1C58.6 105.1 57.3 105.3 55.9 105.5C54.5 105.6 53.1 105.9 51.6 106.0C50.2 106.1 48.7 106.1 47.2 106.1C45.8 106.0 44.3 105.9 42.8 105.7C41.3 105.5 39.9 105.2 38.4 104.9C36.9 104.6 35.4 104.2 33.9 103.8C32.4 103.3 30.8 102.8 29.4 102.2C28.0 101.5 26.5 100.8 25.3 99.9C24.0 99.0 22.8 97.9 21.7 96.8C20.7 95.6 19.7 94.3 18.8 93.0C18.0 91.7 17.2 90.3 16.5 89.0C15.7 87.6 15.0 86.2 14.3 84.9C13.7 83.5 13.0 82.1 12.5 80.7C11.9 79.2 11.4 77.8 11.2 76.3C10.9 74.8 10.8 73.2 10.9 71.7C11.0 70.1 11.3 68.5 11.7 67.0C12.0 65.5 12.6 64.0 13.0 62.6C13.4 61.2 13.8 59.9 14.0 58.5C14.2 57.1 14.2 55.9 14.1 54.5C14.0 53.1 13.7 51.7 13.4 50.3C13.2 48.9 12.9 47.3 12.8 45.8C12.7 44.4 12.7 42.8 12.9 41.4C13.2 39.9 13.7 38.5 14.3 37.2C14.9 35.8 15.7 34.6 16.5 33.4C17.3 32.2 18.3 31.1 19.2 29.9C20.1 28.8 21.0 27.7 21.9 26.6C22.9 25.4 23.7 24.3 24.7 23.2C25.6 22.1 26.6 21.0 27.6 19.9C28.7 18.9 29.8 17.9 30.9 17.0C32.1 16.1 33.3 15.3 34.6 14.4C35.8 13.6 37.1 12.9 38.4 12.1C39.6 11.3 40.9 10.5 42.3 9.8C43.6 9.1 45.0 8.3 46.4 7.8C47.8 7.2 49.3 6.6 50.8 6.3C52.3 5.9 53.8 5.8 55.4 5.7C56.9 5.7 58.5 5.8 60.0 6.0C61.5 6.2 63.0 6.5 64.5 6.7C66.0 7.0 67.5 7.3 69.0 7.5C70.5 7.8 72.0 8.0 73.4 8.4C74.9 8.7 76.4 9.1 77.8 9.6C79.2 10.2 80.5 11.0 81.7 11.9C82.9 12.9 84.0 14.1 84.9 15.3C85.9 16.6 86.6 18.1 87.4 19.4C88.1 20.8 88.7 22.2 89.4 23.4C90.2 24.6 90.9 25.7 91.8 26.7C92.7 27.7 93.7 28.5 94.8 29.3C95.9 30.1 97.2 30.8 98.3 31.6C99.5 32.5 100.8 33.3 102.0 34.3C103.1 35.2 104.2 36.3 105.1 37.5C106.0 38.6 106.8 39.9 107.6 41.2C108.3 42.5 109.0 43.8 109.6 45.2C110.2 46.6 110.7 48.0 111.2 49.5C111.7 50.9 112.1 52.4 112.5 53.9C112.8 55.4 113.0 57.0 113.1 58.5Z" fill="#1C0409" opacity=".5" transform="translate(2 5)"/>
-        <path d="M113.1 58.5C113.1 60.0 113.0 61.6 112.8 63.1C112.7 64.6 112.3 66.2 111.9 67.6C111.5 69.1 111.0 70.6 110.5 72.0C110.0 73.5 109.5 74.9 109.0 76.3C108.4 77.7 107.9 79.2 107.2 80.5C106.6 81.9 105.9 83.2 105.0 84.5C104.1 85.7 103.1 86.9 102.0 87.9C100.9 88.9 99.6 89.9 98.4 90.7C97.2 91.6 95.9 92.4 94.7 93.2C93.6 94.1 92.4 94.9 91.4 95.9C90.3 96.8 89.3 97.9 88.3 98.9C87.2 99.9 86.3 101.1 85.2 102.1C84.0 103.0 82.9 104.0 81.6 104.7C80.3 105.4 78.8 105.9 77.4 106.2C75.9 106.5 74.3 106.5 72.8 106.4C71.3 106.3 69.8 106.0 68.3 105.8C66.9 105.6 65.5 105.3 64.1 105.2C62.7 105.0 61.4 105.0 60.0 105.1C58.6 105.1 57.3 105.3 55.9 105.5C54.5 105.6 53.1 105.9 51.6 106.0C50.2 106.1 48.7 106.1 47.2 106.1C45.8 106.0 44.3 105.9 42.8 105.7C41.3 105.5 39.9 105.2 38.4 104.9C36.9 104.6 35.4 104.2 33.9 103.8C32.4 103.3 30.8 102.8 29.4 102.2C28.0 101.5 26.5 100.8 25.3 99.9C24.0 99.0 22.8 97.9 21.7 96.8C20.7 95.6 19.7 94.3 18.8 93.0C18.0 91.7 17.2 90.3 16.5 89.0C15.7 87.6 15.0 86.2 14.3 84.9C13.7 83.5 13.0 82.1 12.5 80.7C11.9 79.2 11.4 77.8 11.2 76.3C10.9 74.8 10.8 73.2 10.9 71.7C11.0 70.1 11.3 68.5 11.7 67.0C12.0 65.5 12.6 64.0 13.0 62.6C13.4 61.2 13.8 59.9 14.0 58.5C14.2 57.1 14.2 55.9 14.1 54.5C14.0 53.1 13.7 51.7 13.4 50.3C13.2 48.9 12.9 47.3 12.8 45.8C12.7 44.4 12.7 42.8 12.9 41.4C13.2 39.9 13.7 38.5 14.3 37.2C14.9 35.8 15.7 34.6 16.5 33.4C17.3 32.2 18.3 31.1 19.2 29.9C20.1 28.8 21.0 27.7 21.9 26.6C22.9 25.4 23.7 24.3 24.7 23.2C25.6 22.1 26.6 21.0 27.6 19.9C28.7 18.9 29.8 17.9 30.9 17.0C32.1 16.1 33.3 15.3 34.6 14.4C35.8 13.6 37.1 12.9 38.4 12.1C39.6 11.3 40.9 10.5 42.3 9.8C43.6 9.1 45.0 8.3 46.4 7.8C47.8 7.2 49.3 6.6 50.8 6.3C52.3 5.9 53.8 5.8 55.4 5.7C56.9 5.7 58.5 5.8 60.0 6.0C61.5 6.2 63.0 6.5 64.5 6.7C66.0 7.0 67.5 7.3 69.0 7.5C70.5 7.8 72.0 8.0 73.4 8.4C74.9 8.7 76.4 9.1 77.8 9.6C79.2 10.2 80.5 11.0 81.7 11.9C82.9 12.9 84.0 14.1 84.9 15.3C85.9 16.6 86.6 18.1 87.4 19.4C88.1 20.8 88.7 22.2 89.4 23.4C90.2 24.6 90.9 25.7 91.8 26.7C92.7 27.7 93.7 28.5 94.8 29.3C95.9 30.1 97.2 30.8 98.3 31.6C99.5 32.5 100.8 33.3 102.0 34.3C103.1 35.2 104.2 36.3 105.1 37.5C106.0 38.6 106.8 39.9 107.6 41.2C108.3 42.5 109.0 43.8 109.6 45.2C110.2 46.6 110.7 48.0 111.2 49.5C111.7 50.9 112.1 52.4 112.5 53.9C112.8 55.4 113.0 57.0 113.1 58.5Z" fill="url(#waxg)"/>
-        <path d="M31.0 95.0 a5.0 6.5 0 1 0 10.0 0 a5.0 6.5 0 1 0 -10.0 0ZM86.0 97.0 a4.2 5.5 0 1 0 8.4 0 a4.2 5.5 0 1 0 -8.4 0ZM103.0 47.0 a3.6 4.7 0 1 0 7.2 0 a3.6 4.7 0 1 0 -7.2 0Z" fill="url(#waxg)"/>
-        <path d="M113.1 58.5C113.1 60.0 113.0 61.6 112.8 63.1C112.7 64.6 112.3 66.2 111.9 67.6C111.5 69.1 111.0 70.6 110.5 72.0C110.0 73.5 109.5 74.9 109.0 76.3C108.4 77.7 107.9 79.2 107.2 80.5C106.6 81.9 105.9 83.2 105.0 84.5C104.1 85.7 103.1 86.9 102.0 87.9C100.9 88.9 99.6 89.9 98.4 90.7C97.2 91.6 95.9 92.4 94.7 93.2C93.6 94.1 92.4 94.9 91.4 95.9C90.3 96.8 89.3 97.9 88.3 98.9C87.2 99.9 86.3 101.1 85.2 102.1C84.0 103.0 82.9 104.0 81.6 104.7C80.3 105.4 78.8 105.9 77.4 106.2C75.9 106.5 74.3 106.5 72.8 106.4C71.3 106.3 69.8 106.0 68.3 105.8C66.9 105.6 65.5 105.3 64.1 105.2C62.7 105.0 61.4 105.0 60.0 105.1C58.6 105.1 57.3 105.3 55.9 105.5C54.5 105.6 53.1 105.9 51.6 106.0C50.2 106.1 48.7 106.1 47.2 106.1C45.8 106.0 44.3 105.9 42.8 105.7C41.3 105.5 39.9 105.2 38.4 104.9C36.9 104.6 35.4 104.2 33.9 103.8C32.4 103.3 30.8 102.8 29.4 102.2C28.0 101.5 26.5 100.8 25.3 99.9C24.0 99.0 22.8 97.9 21.7 96.8C20.7 95.6 19.7 94.3 18.8 93.0C18.0 91.7 17.2 90.3 16.5 89.0C15.7 87.6 15.0 86.2 14.3 84.9C13.7 83.5 13.0 82.1 12.5 80.7C11.9 79.2 11.4 77.8 11.2 76.3C10.9 74.8 10.8 73.2 10.9 71.7C11.0 70.1 11.3 68.5 11.7 67.0C12.0 65.5 12.6 64.0 13.0 62.6C13.4 61.2 13.8 59.9 14.0 58.5C14.2 57.1 14.2 55.9 14.1 54.5C14.0 53.1 13.7 51.7 13.4 50.3C13.2 48.9 12.9 47.3 12.8 45.8C12.7 44.4 12.7 42.8 12.9 41.4C13.2 39.9 13.7 38.5 14.3 37.2C14.9 35.8 15.7 34.6 16.5 33.4C17.3 32.2 18.3 31.1 19.2 29.9C20.1 28.8 21.0 27.7 21.9 26.6C22.9 25.4 23.7 24.3 24.7 23.2C25.6 22.1 26.6 21.0 27.6 19.9C28.7 18.9 29.8 17.9 30.9 17.0C32.1 16.1 33.3 15.3 34.6 14.4C35.8 13.6 37.1 12.9 38.4 12.1C39.6 11.3 40.9 10.5 42.3 9.8C43.6 9.1 45.0 8.3 46.4 7.8C47.8 7.2 49.3 6.6 50.8 6.3C52.3 5.9 53.8 5.8 55.4 5.7C56.9 5.7 58.5 5.8 60.0 6.0C61.5 6.2 63.0 6.5 64.5 6.7C66.0 7.0 67.5 7.3 69.0 7.5C70.5 7.8 72.0 8.0 73.4 8.4C74.9 8.7 76.4 9.1 77.8 9.6C79.2 10.2 80.5 11.0 81.7 11.9C82.9 12.9 84.0 14.1 84.9 15.3C85.9 16.6 86.6 18.1 87.4 19.4C88.1 20.8 88.7 22.2 89.4 23.4C90.2 24.6 90.9 25.7 91.8 26.7C92.7 27.7 93.7 28.5 94.8 29.3C95.9 30.1 97.2 30.8 98.3 31.6C99.5 32.5 100.8 33.3 102.0 34.3C103.1 35.2 104.2 36.3 105.1 37.5C106.0 38.6 106.8 39.9 107.6 41.2C108.3 42.5 109.0 43.8 109.6 45.2C110.2 46.6 110.7 48.0 111.2 49.5C111.7 50.9 112.1 52.4 112.5 53.9C112.8 55.4 113.0 57.0 113.1 58.5Z M107.6 58.5C107.7 59.9 107.6 61.3 107.4 62.6C107.2 64.0 106.9 65.4 106.5 66.7C106.2 68.0 105.7 69.3 105.3 70.6C104.9 71.9 104.4 73.2 103.9 74.5C103.4 75.8 103.0 77.0 102.4 78.3C101.8 79.5 101.1 80.7 100.3 81.8C99.6 82.9 98.6 83.9 97.7 84.9C96.7 85.8 95.5 86.6 94.5 87.4C93.4 88.2 92.2 88.9 91.2 89.7C90.1 90.4 89.1 91.2 88.1 92.0C87.2 92.9 86.3 93.8 85.4 94.7C84.4 95.6 83.6 96.7 82.6 97.6C81.6 98.4 80.5 99.3 79.3 100.0C78.2 100.6 76.9 101.1 75.6 101.3C74.3 101.6 72.9 101.5 71.5 101.5C70.2 101.4 68.8 101.1 67.5 100.9C66.2 100.7 64.9 100.4 63.7 100.3C62.4 100.2 61.2 100.2 60.0 100.3C58.8 100.3 57.6 100.5 56.3 100.6C55.1 100.8 53.8 101.0 52.5 101.1C51.2 101.2 49.9 101.2 48.6 101.2C47.2 101.1 45.9 101.0 44.6 100.8C43.3 100.7 41.9 100.4 40.6 100.1C39.3 99.8 37.9 99.5 36.6 99.1C35.2 98.7 33.8 98.3 32.6 97.7C31.3 97.1 30.0 96.4 28.8 95.6C27.7 94.8 26.6 93.9 25.7 92.8C24.7 91.8 23.9 90.6 23.1 89.5C22.3 88.3 21.6 87.1 21.0 85.8C20.3 84.6 19.6 83.4 19.0 82.1C18.4 80.9 17.8 79.7 17.4 78.4C16.9 77.1 16.4 75.8 16.2 74.4C16.0 73.1 15.9 71.7 16.0 70.3C16.1 68.9 16.4 67.5 16.7 66.1C17.0 64.8 17.5 63.5 17.9 62.2C18.2 60.9 18.6 59.7 18.7 58.5C18.9 57.3 18.9 56.1 18.8 54.9C18.8 53.7 18.5 52.4 18.3 51.1C18.1 49.8 17.7 48.5 17.7 47.2C17.6 45.8 17.6 44.4 17.8 43.1C18.0 41.8 18.4 40.6 19.0 39.4C19.5 38.2 20.3 37.1 21.0 36.0C21.8 34.9 22.6 33.9 23.4 32.9C24.2 31.9 25.1 30.9 25.9 29.9C26.7 28.9 27.5 27.8 28.3 26.8C29.2 25.8 30.0 24.8 31.0 23.9C31.9 23.0 32.9 22.1 33.9 21.3C35.0 20.5 36.1 19.7 37.2 19.0C38.3 18.3 39.4 17.6 40.6 16.9C41.7 16.2 42.9 15.5 44.1 14.8C45.3 14.2 46.5 13.5 47.8 13.0C49.1 12.5 50.4 12.0 51.7 11.7C53.1 11.3 54.5 11.2 55.9 11.1C57.2 11.1 58.6 11.2 60.0 11.4C61.4 11.6 62.7 11.8 64.1 12.1C65.4 12.3 66.7 12.6 68.1 12.8C69.4 13.0 70.7 13.2 72.0 13.5C73.4 13.8 74.7 14.1 75.9 14.7C77.2 15.2 78.4 15.9 79.5 16.7C80.5 17.6 81.5 18.7 82.4 19.8C83.2 20.9 83.9 22.2 84.5 23.5C85.2 24.7 85.7 25.9 86.4 27.0C87.1 28.1 87.7 29.1 88.5 30.0C89.3 30.9 90.2 31.6 91.2 32.3C92.2 33.1 93.3 33.7 94.4 34.4C95.5 35.2 96.6 35.9 97.6 36.8C98.6 37.6 99.6 38.6 100.4 39.6C101.3 40.7 102.0 41.8 102.7 43.0C103.4 44.1 103.9 45.3 104.5 46.6C105.0 47.8 105.5 49.1 105.9 50.4C106.4 51.7 106.8 53.0 107.1 54.4C107.3 55.7 107.5 57.1 107.6 58.5Z" fill="url(#rimg)" fill-opacity=".55" fill-rule="evenodd"/>
-        <path d="M107.6 58.5C107.7 59.9 107.6 61.3 107.4 62.6C107.2 64.0 106.9 65.4 106.5 66.7C106.2 68.0 105.7 69.3 105.3 70.6C104.9 71.9 104.4 73.2 103.9 74.5C103.4 75.8 103.0 77.0 102.4 78.3C101.8 79.5 101.1 80.7 100.3 81.8C99.6 82.9 98.6 83.9 97.7 84.9C96.7 85.8 95.5 86.6 94.5 87.4C93.4 88.2 92.2 88.9 91.2 89.7C90.1 90.4 89.1 91.2 88.1 92.0C87.2 92.9 86.3 93.8 85.4 94.7C84.4 95.6 83.6 96.7 82.6 97.6C81.6 98.4 80.5 99.3 79.3 100.0C78.2 100.6 76.9 101.1 75.6 101.3C74.3 101.6 72.9 101.5 71.5 101.5C70.2 101.4 68.8 101.1 67.5 100.9C66.2 100.7 64.9 100.4 63.7 100.3C62.4 100.2 61.2 100.2 60.0 100.3C58.8 100.3 57.6 100.5 56.3 100.6C55.1 100.8 53.8 101.0 52.5 101.1C51.2 101.2 49.9 101.2 48.6 101.2C47.2 101.1 45.9 101.0 44.6 100.8C43.3 100.7 41.9 100.4 40.6 100.1C39.3 99.8 37.9 99.5 36.6 99.1C35.2 98.7 33.8 98.3 32.6 97.7C31.3 97.1 30.0 96.4 28.8 95.6C27.7 94.8 26.6 93.9 25.7 92.8C24.7 91.8 23.9 90.6 23.1 89.5C22.3 88.3 21.6 87.1 21.0 85.8C20.3 84.6 19.6 83.4 19.0 82.1C18.4 80.9 17.8 79.7 17.4 78.4C16.9 77.1 16.4 75.8 16.2 74.4C16.0 73.1 15.9 71.7 16.0 70.3C16.1 68.9 16.4 67.5 16.7 66.1C17.0 64.8 17.5 63.5 17.9 62.2C18.2 60.9 18.6 59.7 18.7 58.5C18.9 57.3 18.9 56.1 18.8 54.9C18.8 53.7 18.5 52.4 18.3 51.1C18.1 49.8 17.7 48.5 17.7 47.2C17.6 45.8 17.6 44.4 17.8 43.1C18.0 41.8 18.4 40.6 19.0 39.4C19.5 38.2 20.3 37.1 21.0 36.0C21.8 34.9 22.6 33.9 23.4 32.9C24.2 31.9 25.1 30.9 25.9 29.9C26.7 28.9 27.5 27.8 28.3 26.8C29.2 25.8 30.0 24.8 31.0 23.9C31.9 23.0 32.9 22.1 33.9 21.3C35.0 20.5 36.1 19.7 37.2 19.0C38.3 18.3 39.4 17.6 40.6 16.9C41.7 16.2 42.9 15.5 44.1 14.8C45.3 14.2 46.5 13.5 47.8 13.0C49.1 12.5 50.4 12.0 51.7 11.7C53.1 11.3 54.5 11.2 55.9 11.1C57.2 11.1 58.6 11.2 60.0 11.4C61.4 11.6 62.7 11.8 64.1 12.1C65.4 12.3 66.7 12.6 68.1 12.8C69.4 13.0 70.7 13.2 72.0 13.5C73.4 13.8 74.7 14.1 75.9 14.7C77.2 15.2 78.4 15.9 79.5 16.7C80.5 17.6 81.5 18.7 82.4 19.8C83.2 20.9 83.9 22.2 84.5 23.5C85.2 24.7 85.7 25.9 86.4 27.0C87.1 28.1 87.7 29.1 88.5 30.0C89.3 30.9 90.2 31.6 91.2 32.3C92.2 33.1 93.3 33.7 94.4 34.4C95.5 35.2 96.6 35.9 97.6 36.8C98.6 37.6 99.6 38.6 100.4 39.6C101.3 40.7 102.0 41.8 102.7 43.0C103.4 44.1 103.9 45.3 104.5 46.6C105.0 47.8 105.5 49.1 105.9 50.4C106.4 51.7 106.8 53.0 107.1 54.4C107.3 55.7 107.5 57.1 107.6 58.5Z" fill="none" stroke="#C9A45C" stroke-opacity=".14" stroke-width="1"/>
-        <text class="seal-in" x="59.2" y="69.2" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="30" font-weight="600" letter-spacing="2" fill="#26070D" fill-opacity=".62">A · S</text>
-        <text class="seal-in" x="61" y="71" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="30" font-weight="600" letter-spacing="2" fill="#F3DCC0" fill-opacity=".72">A · S</text>
-        <ellipse cx="86" cy="94" rx="26" ry="15" fill="#180309" opacity=".22" transform="rotate(-18 86 94)"/>
-      </svg>
+      <img class="seal-img" src="assets/om/img/seal-wax.webp" alt="" draggable="false">
     </button>
   </div>
   <div class="stack">
     <p class="line">A Love Letter From</p>
     <p class="g-names">Ahmed &amp; Sara</p>
+    <p class="om-news" id="news">
+      <span class="om-news-k">خبر الموسم</span>
+      <span class="om-news-t">AN UNMISSABLE EVENT</span>
+    </p>
     <button class="cta" id="open" type="button">Open The Invitation</button>
     <p class="hint">OUR MEMORIES</p>
   </div>
@@ -659,7 +757,7 @@
     <div class="wrap">
       <figure class="photo" id="ph" hidden><img id="ph-img" alt="صورة العروسين" src=""></figure>
       <span class="om-eyebrow">Save The Date</span>
-      <h1>أحمد وسارة</h1>
+      <h1></h1>
       <p class="latin">Ahmed &amp; Sara</p>
       <div class="rule"></div>
       <p class="cover-when">الجمعة ٢١ مايو ٢٠٢٧</p>
@@ -671,13 +769,20 @@
   <section class="invite">
     <div class="wrap">
       <p class="k">The Invitation</p>
-      <p class="big">بكل حب، أهل أحمد وسارة بيدعوكم لحضور فرحهم. وجودكم هيفرق معانا، واليوم مش هيكمل من غيركم.</p>
+      <p class="big"></p>
     </div>
   </section>
 
   <!-- TIME & PLACE -->
   <section class="det">
     <div class="wrap">
+      <svg class="om-chand" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M32 1v9"/><path d="M12 22q20-15 40 0"/><path d="M12 22v7M52 22v7M32 18v11"/><circle cx="12" cy="31" r="2"/><circle cx="32" cy="31" r="2.2"/><circle cx="52" cy="31" r="2"/></svg>
+      <svg class="om-frame" viewBox="0 0 320 460" preserveAspectRatio="none" aria-hidden="true">
+        <rect x="10" y="10" width="300" height="440" rx="3"/>
+        <path d="M10 64 Q10 10 64 10"/><path d="M256 10 Q310 10 310 64"/>
+        <path d="M10 396 Q10 450 64 450"/><path d="M256 450 Q310 450 310 396"/>
+        <path d="M160 6 q13 9 0 18 q-13 -9 0 -18"/><path d="M160 454 q13 -9 0 -18 q-13 9 0 18"/>
+      </svg>
       <p class="k">Time &amp; Place</p>
       <h2 id="venue">فندق سميراميس إنتركونتيننتال</h2>
       <p class="addr" id="addr">كورنيش النيل، جاردن سيتي، القاهرة</p>
@@ -719,6 +824,7 @@
   <section class="gal">
     <div class="wrap">
       <p class="k">Photo Gallery</p>
+      <p class="om-ar">لقطات من يومنا، ومن اللي فات من حكايتنا</p>
       <div class="gal-grid">
         <figure class="g1"><img id="g-img" alt="" hidden><span class="ex">مثال</span></figure>
         <figure class="g2"><span class="ex">مثال</span></figure>
@@ -732,6 +838,7 @@
   <section class="day">
     <div class="wrap">
       <p class="k">The Day</p>
+      <p class="om-ar">ده برنامج اليوم، من أول ما توصلوا لآخر رقصة</p>
       <ul>
         <li><b>٧:٠٠</b><span>استقبال الضيوف</span></li>
         <li><b>٨:٣٠</b><span>الزفة</span></li>
@@ -743,6 +850,9 @@
 
   <!-- OUR STORY -->
   <section class="story">
+    <span class="om-drape om-drape-l" aria-hidden="true"></span>
+    <span class="om-drape om-drape-r" aria-hidden="true"></span>
+    <span class="om-crystals" aria-hidden="true"></span>
     <div class="wrap">
       <p class="k">Our Story</p>
       <ol>
@@ -767,7 +877,7 @@
         </ul>
       </div>
       <div class="info-row"><span class="lbl">Parking</span><p>باركينج مجاني عند القاعة</p></div>
-      <div class="info-row"><span class="lbl">Gifts</span><p>وجودكم هو الهدية</p></div>
+      <div class="info-row"><span class="lbl">Gifts</span><p>وجودكم في الفرح أحلى هدية</p></div>
     </div>
   </section>
 
@@ -776,11 +886,12 @@
     <div class="wrap">
       <p class="k">Rsvp</p>
       <h2>Please Reply By 1 May</h2>
-      <p class="ask">من فضلكم ردّوا قبل ١ مايو</p>
+      <p class="ask">ياريت تقولولنا قبل ١ مايو</p>
       <div class="pick">
         <button type="button" data-go="yes" aria-pressed="false">بكل فرح هكون موجود</button>
         <button type="button" data-go="no" aria-pressed="false">للأسف مش هقدر</button>
       </div>
+      <p class="om-cap">كل دعوة لشخصين</p>
       <div class="field"><label for="nm">Number of Guests</label><input id="nm" type="text" inputmode="numeric" autocomplete="off" maxlength="2" value="١"></div>
       <button class="send" id="send" type="button">SEND RSVP</button>
       <div class="thanks" id="thanks">
@@ -868,7 +979,7 @@
     document.title = arFull + ' — دعوة الفرح';
     var envEl = document.querySelector('.env');
     if (envEl) envEl.setAttribute('aria-label', 'ظرف كبير عليه شمع بختم ' + arFull);
-    set('.invite .big', 'بكل حب، أهل ' + arFull + ' بيدعوكم لحضور فرحهم. وجودكم هيفرق معانا، واليوم مش هيكمل من غيركم.');
+    set('.invite .big', 'بكل حب، أهل ' + arFull + ' بيعزموكم على فرحهم. وجودكم هيفرق معانا، واليوم مش هيكمل من غيركم.');
   })();
 
   /* the couple's own photo, if this invitation has one */
@@ -923,7 +1034,7 @@
     if (large) {
       gate.classList.add('is-opening');
       setTimeout(petals, 900);
-      setTimeout(function () { gate.classList.add('is-gone'); reveal(); }, 1400);
+      setTimeout(function () { gate.classList.add('is-gone'); reveal(); }, 1060);
     } else {
       gate.classList.add('is-gone');
       setTimeout(reveal, 380);
@@ -1182,9 +1293,127 @@
         b.addEventListener('click', function () { setMode(o[0]); });
         bar.appendChild(b);
       });
+      var capWrap = document.createElement('label');
+      capWrap.setAttribute('data-om-cap-field', '');
+      capWrap.style.cssText = 'display:flex;align-items:center;gap:8px;margin-top:6px;font:11px/1.4 system-ui;color:#f3e3cf';
+      capWrap.textContent = 'سطر العدد';
+      var capInput = document.createElement('input');
+      capInput.type = 'text';
+      capInput.value = (window.omCapacity ? window.omCapacity() : 'كل دعوة لشخصين');
+      capInput.style.cssText = 'flex:1;min-width:120px;background:rgba(255,255,255,.08);border:1px solid rgba(243,227,207,.35);color:#f3e3cf;font:12px/1.4 system-ui;padding:6px 8px;border-radius:3px';
+      capInput.addEventListener('input', function () { if (window.omCapacity) window.omCapacity(capInput.value); });
+      capWrap.appendChild(capInput);
+      bar.appendChild(capWrap);
       document.body.appendChild(bar);
       setMode(mode, false);
     }
+  })();
+
+
+  /* ================= GOLDEN HOUR ADDITIONS ================= */
+  (function () {
+    var root = document.documentElement;
+    var mode = root.getAttribute('data-motion') || 'calm';
+    if (/[?&]frame=baroque/.test(location.search)) root.setAttribute('data-frame', 'baroque');
+
+    /* 1. society news: the Latin line types in after the seal appears */
+    var news = document.getElementById('news');
+    if (news) {
+      var t = news.querySelector('.om-news-t');
+      if (t) {
+        var txt = t.textContent, out = '';
+        for (var i = 0; i < txt.length; i++) {
+          out += '<i style="animation-delay:' + (0.55 + i * 0.028).toFixed(3) + 's">' +
+                 (txt.charAt(i) === ' ' ? '&nbsp;' : txt.charAt(i)) + '</i>';
+        }
+        t.innerHTML = out;
+      }
+      setTimeout(function () { news.classList.add('on'); }, 420);
+    }
+
+    /* 2. hero photo: the light sweep needs a layer over the image */
+    var ph = document.getElementById('ph');
+    if (ph && !ph.querySelector('.om-glow')) {
+      var g = document.createElement('span');
+      g.className = 'om-glow'; g.setAttribute('aria-hidden', 'true');
+      ph.appendChild(g);
+    }
+
+    /* 3. the story: drape the section before it is seen, then part the curtains */
+    var story = document.querySelector('.story');
+    if (story && mode !== 'off') story.classList.add('om-armed');
+
+    /* 4. the day: icons + a line that fills with the scroll */
+    var day = document.querySelector('section.day');
+    var line = null;
+    if (day) {
+      var ul = day.querySelector('ul');
+      var icons = ['<path d="M4 12h16"/><path d="M8 12V8a4 4 0 0 1 8 0v4"/>',
+                   '<circle cx="12" cy="12" r="5"/><path d="M12 3v2M12 19v2"/>',
+                   '<path d="M3 12h18"/><path d="M6 8v8M18 8v8"/>',
+                   '<path d="M4 20h16"/><path d="M7 20v-6h10v6"/><path d="M12 14v-3"/>'];
+      Array.prototype.forEach.call(ul ? ul.children : [], function (li, i) {
+        if (li.querySelector('.om-ic')) return;
+        var s = document.createElement('span');
+        s.className = 'om-ic'; s.setAttribute('aria-hidden', 'true');
+        s.innerHTML = '<svg viewBox="0 0 24 24">' + (icons[i % icons.length]) + '</svg>';
+        li.appendChild(s);
+      });
+      if (ul) {
+        line = document.createElement('span');
+        line.className = 'om-day-line'; line.setAttribute('aria-hidden', 'true');
+        ul.appendChild(line);
+      }
+      if (mode !== 'off' && line) {
+        var tick = function () {
+          var r = day.getBoundingClientRect();
+          var vh = window.innerHeight || 1;
+          var p = (vh * 0.72 - r.top) / Math.max(1, r.height);
+          p = Math.max(0, Math.min(1, p));
+          line.style.transform = 'scaleY(' + p.toFixed(3) + ')';
+          ticking = false;
+        };
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(tick);
+        }, { passive: true });
+        tick();
+      }
+    }
+
+    /* 5. sections that need a one-time hook when they arrive */
+    if ('IntersectionObserver' in window && mode !== 'off') {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target;
+          if (el === story) el.classList.add('om-curtain');
+          if (el.classList.contains('det')) el.classList.add('om-frame-in');
+          if (el.classList.contains('day')) el.classList.add('om-ic-in');
+          io.unobserve(el);
+        });
+      }, { threshold: 0.18 });
+      if (story) io.observe(story);
+      var det = document.querySelector('section.det'); if (det) io.observe(det);
+      if (day) io.observe(day);
+    } else {
+      if (story) story.classList.add('om-curtain');
+      var d2 = document.querySelector('section.det'); if (d2) d2.classList.add('om-frame-in');
+      if (day) day.classList.add('om-ic-in');
+    }
+
+    /* 6. the capacity note, one source like the names */
+    var CAPACITY = 'كل دعوة لشخصين';
+    var cp = (location.search.match(/[?&]cap=([^&]+)/) || [])[1];
+    if (cp) { try { CAPACITY = decodeURIComponent(cp); } catch (e) {} }
+    var cap = document.querySelector('.om-cap');
+    if (cap) cap.textContent = CAPACITY;
+    window.omCapacity = function (v) {
+      if (v) { CAPACITY = v; if (cap) cap.textContent = v; }
+      return CAPACITY;
+    };
   })();
 
 </script>
