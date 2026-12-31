@@ -1,0 +1,130 @@
+/* OUR MEMORIES — design tokens.
+   One identity for every page: landing, builder, invitation, order, account, dashboard.
+   Burgundy is the room, cream is the paper, gold is a hairline. Nothing else. */
+
+:root {
+  /* ---------- colour ---------- */
+  --om-wine-900: #3A0B15;   /* deepest, for the envelope interior and page edges */
+  --om-wine-800: #4A101D;   /* the room */
+  --om-wine-700: #57141F;
+  --om-wine-600: #6B1A2A;   /* raised surface, header, sheet */
+  --om-wine-500: #7E2334;   /* pressed / hover */
+
+  --om-cream-100: #FBF4E7;  /* paper highlight */
+  --om-cream-200: #F6EAD9;  /* paper */
+  --om-cream-300: #EFDFC9;  /* paper shadow */
+  --om-cream-400: #E2CDB2;  /* rule on cream */
+
+  --om-gold-500: #C9A45C;   /* hairline, seal edge, small caps */
+  --om-gold-600: #A8833F;   /* gold on cream, where 500 is too light */
+  --om-blush-400: #E3C4BE;  /* the soft wash the envelope dissolves through */
+  --om-blush-600: #C79B95;
+
+  --om-ink-900: #2A0F16;    /* text on cream */
+  --om-ink-600: #5C3A40;    /* secondary text on cream */
+  --om-ink-on-wine: #F3E3CF;/* text on burgundy */
+  --om-ink-on-wine-soft: #D9C3B4;
+
+  /* ---------- material ---------- */
+  /* the paper is a texture, never a flat fill: same cream, real grain.
+     Image urls stay out of custom properties - a url() inside a var() resolves
+     against the document, not this stylesheet - so they live in .om-paper below. */
+  --om-paper: var(--om-cream-200);
+  --om-paper-wash: linear-gradient(rgba(246,234,217,.92), rgba(246,234,217,.92));
+
+  /* ---------- type ---------- */
+  --om-display: 'Amiri', 'Noto Naskh Arabic', serif;  /* names, section titles - Aref Ruqaa knots below 40px */
+  --om-calligraphy: 'Aref Ruqaa', 'Amiri', serif;     /* one large decorative line only, 44px and up */
+  --om-body: 'Amiri', 'Noto Naskh Arabic', serif;     /* invitation prose */
+  --om-ui: 'IBM Plex Sans Arabic', 'Noto Kufi Arabic', system-ui, sans-serif; /* site UI, forms */
+  --om-latin: 'Cormorant Garamond', Georgia, serif;   /* names in Latin, numerals */
+
+  --om-eyebrow: 10.5px;   /* tracked small caps, envelope and card only */
+  --om-small: 12.5px;
+  --om-body-size: 15.5px;
+  --om-lead: 19px;
+  --om-h3: 22px;
+  --om-h2: clamp(26px, 7.4vw, 34px);
+  --om-h1: clamp(32px, 10.2vw, 46px);
+  --om-name: clamp(30px, 9.6vw, 44px);
+
+  --om-lh-tight: 1.35;
+  --om-lh-body: 1.95;
+  --om-track-eyebrow: .34em;
+  --om-track-latin: .08em;
+
+  /* ---------- space ---------- */
+  --om-1: 4px;  --om-2: 8px;  --om-3: 12px; --om-4: 16px;
+  --om-5: 24px; --om-6: 32px; --om-7: 48px; --om-8: 64px; --om-9: 96px;
+  --om-gutter: 22px;
+  --om-maxw: 420px;         /* phone-first column */
+  --om-measure: 62ch;
+
+  /* ---------- edge ---------- */
+  --om-hair: 1px solid var(--om-gold-500);
+  --om-hair-soft: 1px solid rgba(201,164,92,.42);
+  --om-hair-cream: 1px solid var(--om-cream-400);
+  --om-r-0: 0px;            /* envelopes, sheets, seals */
+  --om-r-1: 2px;            /* cards, inputs */
+  --om-r-pill: 999px;       /* the one pill: the music toggle */
+  --om-lift: 0 18px 40px -28px rgba(42,15,22,.55);   /* paper lift, never a grey drop shadow */
+
+  /* ---------- motion ---------- */
+  --om-ease: cubic-bezier(.22,.61,.36,1);   /* physical, no bounce */
+  --om-t-fast: 180ms;
+  --om-t-base: 320ms;
+  --om-t-slow: 700ms;
+  --om-t-open: 1100ms;      /* envelope zoom + dissolve */
+  --om-t-drift: 4200ms;     /* petals, once */
+
+  /* ---------- focus ---------- */
+  --om-focus: 0 0 0 2px var(--om-cream-100), 0 0 0 4px var(--om-gold-600);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --om-t-fast: 1ms; --om-t-base: 1ms; --om-t-slow: 1ms; --om-t-open: 1ms; --om-t-drift: 1ms; }
+}
+
+/* ---------- the small set of primitives every page shares ---------- */
+.om-paper {
+  background-image: linear-gradient(rgba(246,234,217,.92), rgba(246,234,217,.92)), url("img/paper-cream-600.webp");
+  background-size: cover;
+  color: var(--om-ink-900);
+  font-family: var(--om-body);
+}
+.om-room { background: var(--om-wine-800); color: var(--om-ink-on-wine); font-family: var(--om-ui); }
+
+.om-eyebrow {
+  font-family: var(--om-latin);
+  font-size: var(--om-eyebrow);
+  letter-spacing: var(--om-track-eyebrow);
+  text-transform: uppercase;
+  color: var(--om-gold-600);
+}
+.om-display { font-family: var(--om-display); font-weight: 700; font-size: var(--om-name); line-height: var(--om-lh-tight); }
+.om-hair { height: 1px; border: 0; background: var(--om-gold-500); opacity: .55; }
+
+/* gold is a hairline, never a fill: the only filled gold is the seal */
+.om-seal {
+  width: 84px; height: 84px; border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, var(--om-wine-500), var(--om-wine-800) 62%, var(--om-wine-900));
+  box-shadow: inset 0 0 0 1px rgba(201,164,92,.55), var(--om-lift);
+  display: grid; place-items: center;
+  font-family: var(--om-display); font-weight: 700; color: var(--om-gold-500);
+  transform: rotate(-3deg);           /* hand-set, never perfectly straight */
+}
+
+.om-btn {
+  min-height: 48px; padding: 0 var(--om-5);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--om-2);
+  border: var(--om-hair); border-radius: var(--om-r-1);
+  background: transparent; color: var(--om-gold-600);
+  font-family: var(--om-ui); font-size: 15px; letter-spacing: .02em;
+  cursor: pointer; transition: background var(--om-t-fast) var(--om-ease), color var(--om-t-fast) var(--om-ease);
+}
+.om-btn--on-wine { color: var(--om-ink-on-wine); border-color: rgba(201,164,92,.7); }
+.om-btn:focus-visible { outline: none; box-shadow: var(--om-focus); }
+
+@media (prefers-reduced-motion: reduce) {
+  .om-seal { transform: none; }
+}
